@@ -10,6 +10,7 @@ void main() => runApp(
         backgroundColor: appColor,
         title: const Text("Favorite Jokes"),
       ),
+      
       body: Column(
         children: jokes.map((joke) => FavoriteCard(
                 title: joke.title,
@@ -25,7 +26,10 @@ class Joke {
   final String title;
   final String description;
 
-  Joke({required this.title, required this.description});
+  Joke({
+    required this.title, 
+    required this.description
+    });
 }
 
 final List<Joke> jokes = [
@@ -43,6 +47,7 @@ final List<Joke> jokes = [
   ),
 ];
 
+//add title parameter and description
 class FavoriteCard extends StatefulWidget {
   final String title;
   final String description;

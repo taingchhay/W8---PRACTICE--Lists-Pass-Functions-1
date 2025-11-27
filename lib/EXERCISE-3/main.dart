@@ -5,6 +5,7 @@ import 'ui/screens/profile.dart';
 void main() {
   runApp(MaterialApp(
     debugShowCheckedModeBanner: false,
-    home: ProfileApp(profileData: ronanProfile),
+    //home: ProfileApp(),
+    home: ProfileApp(profileData: ronanProfile), // need to pass data 
   ));
 }

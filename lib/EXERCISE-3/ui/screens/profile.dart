@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import '../../model/profile_tile_model.dart';
 import '../theme/theme.dart';
 
-//add parameter
+//add parameter to receive profiledata object
 class ProfileApp extends StatelessWidget {
   final ProfileData profileData;
 
@@ -27,10 +27,12 @@ class ProfileApp extends StatelessWidget {
             const SizedBox(height: 40),
             CircleAvatar(
               radius: 60,
+
               //profile data
-              backgroundImage: AssetImage(profileData.avatarUrl),
+              backgroundImage: AssetImage(profileData.yapapaUrl),
             ),
             const SizedBox(height: 20),
+
             // use model data name
             Text(
               profileData.name,
@@ -56,6 +58,8 @@ class ProfileApp extends StatelessWidget {
             //   title: "Address",
             //   data: "Cambodia",
             // ),
+
+            // get list of tile from model and to display all tile information 
             ...profileData.tiles
                 .map(
                   (title) => ProfileTile(
@@ -64,6 +68,7 @@ class ProfileApp extends StatelessWidget {
                     data: title.value,
                   ),
                 )
+                // Converts the map result back to a list
                 .toList(),
           ],
         ),
